@@ -190,6 +190,13 @@
       </div>
 
     </div>
+    
+    <div class="text-end mb-3">
+  <button class="btn btn-danger btn-sm"
+          onclick="deleteAllTasks()">
+    <i class="bi bi-trash3"></i> Delete All Tasks
+  </button>
+</div>
 
     <!-- Add Task Form -->
     <div class="row g-3 mb-4">
@@ -245,6 +252,22 @@
 </div>
 
 <script>
+    
+    function deleteAllTasks(){
+
+  if(tasks.length === 0){
+    alert("No tasks to delete!");
+    return;
+  }
+
+  const confirmDelete = confirm("Are you sure you want to delete ALL tasks?");
+
+  if(confirmDelete){
+    tasks = [];
+    renderTasks();
+  }
+
+}
 
   let tasks = [];
   let editTaskId = null;
